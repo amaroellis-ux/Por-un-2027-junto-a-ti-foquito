@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para ti ❤️</title>
+  <style>
+    :root {
+      --bg: #140c12;
+      --card: #22141f;
+      --text: #fff5f8;
+      --muted: #d6b6c4;
+      --accent: #ff5c8a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #2c1425, var(--bg));
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+    .gate {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      text-align: center;
+    }
+    .gate-box {
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 20px;
+      padding: 32px 24px;
+      max-width: 380px;
+      width: 100%;
+    }
+    .gate input {
+      width: 100%;
+      margin: 16px 0 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: #140c12;
+      color: #fff;
+      font-size: 1rem;
+      text-align: center;
+    }
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 20px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    .error { color: #ff9ab5; font-size: 0.88rem; min-height: 20px; }
+    .app { display: none; max-width: 820px; margin: 0 auto; padding: 40px 20px 100px; }
+    header { text-align: center; margin-bottom: 36px; }
+    header h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin-bottom: 8px; }
+    header p { color: var(--muted); }
+    .carta {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 24px;
+      margin-bottom: 32px;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .galeria {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px;
+    }
+    .foto-card {
+      background: var(--card);
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(234, 6, 226, 0.685);
+    }
+    .foto-card img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      display: block;
+    }
+    .foto-card p { padding: 14px; font-size: 0.95rem; color: var(--muted); }
+    .music-btn {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 50;
+      background: #111;
+      border: 1px solid rgba(255,255,255,0.2);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+    }
+  </style>
+</head>
+<body>
+  <section class="gate" id="gate">
+    <div class="gate-box">
+      <h2>Asi como dice Nanpa "Por ti daria lo que fuera por ti</h2>
+      <p style="color: var(--muted); margin-top: 6px;">Escribe nuestra fecha especial (DD/MM/AAAA)</p>
+      <input type="text" id="fechaInput" placeholder="Ej. 20/04/1997" />
+      <button onclick="unlock()">No quiero estar mas lejos de ti</button>
+      <div class="error" id="errorMsg"></div>
+    </div>
+  </section>
+
+  <main class="app" id="app">
+    <header>
+      <h1>Nuestra historia empieza este 2027</h1>
+      <p>Permiteme ser tu 2027.</p>
+    </header>
+
+    <section class="carta">
+      <p>
+        Un 2026 muy caotico gorda, pero a pesar de todo, me siento muy afortunado de tenerte a mi lado. Gracias por ser mi compañera, mi amiga y mi amor. Cada momento contigo es un regalo que atesoro profundamente. Espero que este 2027 nos traiga aún más aventuras, risas y recuerdos inolvidables juntos. Te amo con todo mi corazón.
+      </p>
+    </section>
+
+    <section class="galeria">
+      <article class="foto-card">
+        <img src="foto1.jpeg" alt="" />
+        <p>El día que todo empezó.</p>
+      </article>
+      <article class="foto-card">
+        <img src="foto2.jpeg" alt="" />
+        <p>Nuestra escapada favorita.</p>
+      </article>
+      <article class="foto-card">
+        <img src="foto3.jpeg" alt="" />
+        <p>Por muchos capítulos más juntos.</p>
+      </article>
+      <article class="foto-card">
+        <img src="foto4.jpg" alt="" />
+        <p>La mujer que tanto amo.</p>
+        </article>
+      <article class="foto-card">
+        <img src="foto5.jpeg" alt="" />
+        <p>Mi foquito hermoso.</p>
+        </article>
+      <article class="foto-card">
+        <img src="foto6.jpeg" alt="" />
+        <p>Mi biker favorita.</p>
+        </article>
+      <article class="foto-card">
+        <img src="foto7.jpeg" alt="" />
+        <p>La primera caravana nocturna.</p>
+        </article>
+      <article class="foto-card">
+        <img src="foto8.jpeg" alt="" />
+        <p>Nuestro escape juntos.</p>
+        </article>
+      <article class="foto-card">
+        <img src="foto9.jpeg" alt="" />
+        <p>Las primeras caidas con la moto.</p>
+        </article>
+      <article class="foto-card">
+        <img src="foto10.jpeg" alt="" />
+        <p>Un foquito sorprendido.</p>
+        </article>
+    </section>
+  </main>
+
+  <audio id="bgMusic" src="musica.mp3" loop preload="auto"></audio>
+  <button class="music-btn" id="musicBtn" onclick="toggleMusic()" style="display:none;">🔊 Pausar música</button>
+
+  <script>
+    const FECHA_CLAVE = "20/04/1997"; // Cambia esta fecha
+    const audio = document.getElementById("bgMusic");
+    const musicBtn = document.getElementById("musicBtn");
+    let playing = false;
+
+    function unlock() {
+      const val = document.getElementById("fechaInput").value.trim();
+      if (val === FECHA_CLAVE) {
+        document.getElementById("gate").style.display = "none";
+        document.getElementById("app").style.display = "block";
+        musicBtn.style.display = "block";
+        audio.volume = 0.35;
+        audio.play().then(() => {
+          playing = true;
+          musicBtn.textContent = "🔊 Pausar música";
+        }).catch(() => {
+          playing = false;
+          musicBtn.textContent = "🔇 Activar música";
+        });
+      } else {
+        document.getElementById("errorMsg").textContent = "Esa no es la fecha. Inténtalo de nuevo.";
+      }
+    }
+
+    function toggleMusic() {
+      if (playing) {
+        audio.pause();
+        playing = false;
+        musicBtn.textContent = "🔇 Activar música";
+      } else {
+        audio.play();
+        playing = true;
+        musicBtn.textContent = "🔊 Pausar música";
+      }
+    }
+  </script>
+</body>
+</html>
